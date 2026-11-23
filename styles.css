@@ -1,0 +1,332 @@
+html, body {
+  background: black;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  margin: 0;
+  overflow: hidden;
+}
+textarea {
+  box-sizing: border-box;
+  background: black;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  margin: 0;
+  font-family: monospace;
+  font-size: 16pt;
+  line-height: 16pt;
+  color: white;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+textarea::selection {
+  background: white;
+  color: black;
+}
+
+/* Invert Mode Styles */
+body.active-invert textarea {
+  background: white;
+  color: black;
+}
+body.active-invert textarea::selection {
+  background: black;
+  color: white;
+}
+body.active-invert #buttons div div {
+  background: black;
+  color: white;
+  border-color: white;
+}
+
+#buttons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 57px;
+  height: 215px;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+#buttons * {
+  position: absolute;
+}
+
+#buttons > div {
+  height: 26px;
+  width: 57px;
+  right: 0;
+  pointer-events: none;
+  transition: top 0.3s ease, width 0.3s ease;
+}
+
+#buttons div div {
+  height: 20px;
+  width: 20px;
+  background: #fff;
+  color: #000;
+  border-radius: 15px;
+  cursor: pointer;
+  border: 3px solid black;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, left 0.3s ease;
+  pointer-events: auto;
+}
+
+#font.disabled, #invert.disabled {
+  opacity: 0.35;
+  cursor: not-allowed !important;
+}
+
+/* Invisible overlay that absorbs clicks and shows the cursor */
+#font.disabled::after, #invert.disabled::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: not-allowed;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Material Icon sizing inside the buttons */
+#buttons .material-symbols-outlined {
+  font-size: 16px;
+  line-height: 1;
+  position: static;
+}
+
+#expand {
+  right: 0px;
+  z-index: 20 !important;
+}
+
+/* Row positions */
+#settings {top: 0px;}
+#file     {top: 30px;}
+#size     {top: 60px;}
+#other    {top: 90px;}
+#padding  {top:120px;}
+#spacing  {top:150px;}
+#extra    {top:180px;}
+
+/* Button positioning states */
+.left  {left:31px;}
+.right {right:0px;}
+
+body {
+  --counter-fg: #fff;
+  --counter-bg: #000;
+  --counter-border-end: #000;
+}
+
+body.active-invert {
+  --counter-fg: #000;
+  --counter-bg: #fff;
+  --counter-border-end: #fff;
+}
+
+body #counter {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 7px 10px;
+  color: var(--counter-fg);
+  font-family: monospace;
+  background: var(--counter-bg);
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 5;
+  border-top: 1px solid;
+  border-image: linear-gradient(to right, var(--counter-fg), var(--counter-border-end)) 1;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+body #counter::selection {
+  background-color: var(--counter-fg);
+  color: var(--counter-bg);
+}
+
+/* Full-screen backdrop overlay */
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Full-screen backdrop overlay */
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Alert dialog box */
+.alert-box {
+  background-color: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  padding-top: 6px;
+}
+
+/* Find & Replace Dialog Box Adjustment */
+.fr-box {
+  padding: 20px;
+  max-width: 380px;
+  align-items: center;
+}
+
+/* Centered Title */
+.fr-title {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #050505;
+  text-align: center;
+}
+
+/* Input Stack */
+.fr-input-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Input Field Styling */
+.fr-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e4e6eb;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #050505;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+  text-align: center; /* Centers the typed input text */
+}
+
+/* Centered Placeholder Text */
+.fr-input::placeholder {
+  text-align: center;
+  color: #8a8d91;
+}
+
+.fr-input:focus {
+  border-color: #000000;
+}
+
+/* Instance Counter Text */
+.fr-count {
+  margin: 12px 0 16px 0;
+  font-size: 12px;
+  color: #606770;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* Side-by-Side Buttons Layout */
+.fr-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Generic Button Style */
+.fr-btn {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+}
+
+/* Cancel Button */
+.fr-btn-secondary {
+  background-color: #ffffff;
+  border: 1px solid #e4e6eb;
+  color: #050505;
+}
+
+.fr-btn-secondary:hover {
+  background-color: #f2f2f2;
+}
+
+/* Replace All Button */
+.fr-btn-primary {
+  background-color: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+}
+
+.fr-btn-primary:hover {
+  background-color: #333333;
+}
+
+#qrcode{
+    height:100%;
+    width:100%;
+    display:none;
+    z-index:10;
+    background:rgba(255,255,255,0.8);
+}
+#qrcode.active{display:block!important;}
+#qrcode>img{
+    display:block!important;
+    max-height:80%;
+    max-width:80%;
+    height:auto;
+    width:auto;
+    margin:auto;
+    position:absolute;
+    border:16px solid white;
+    border-radius:16px;
+}
+#qrcode,#qrcode>img{
+    top:0;right:0;left:0;bottom:0;
+    position:absolute;
+}

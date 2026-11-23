@@ -1,0 +1,69 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://static.thenounproject.com/png/text-icon-188848-512.png" sizes="any" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>window.onbeforeunload = function() {return true;};</script>
+  </head>
+  <body>
+    <textarea id="textbox" placeholder="Notes..." autofocus></textarea>  
+    <div id="buttons">
+      <div id="settings">
+        <div id="invert" class="left" title="Change Theme"><span class="material-symbols-outlined">light_mode</span></div>
+        <div id="expand" class="right" title="Settings"><span class="material-symbols-outlined">settings</span></div>
+      </div>
+      <div id="file">
+        <div id="open" class="left" title="Open File to View"><span class="material-symbols-outlined">folder_open</span></div>
+        <div id="save" class="right" title="Save Text to File"><span class="material-symbols-outlined">save</span></div>
+      </div>
+      <div id="size">
+        <div id="size-m" class="left" title="Decrease Font Size"><span class="material-symbols-outlined">text_decrease</span></div>
+        <div id="size-p" class="right" title="Increase Font Size"><span class="material-symbols-outlined">text_increase</span></div>
+      </div>
+      <div id="other">
+        <div id="align" class="left" title="Alignment"><span class="material-symbols-outlined">format_align_left</span></div>
+        <div id="font" class="right" title="Change Font"><span class="material-symbols-outlined">text_fields</span></div>
+      </div>
+      <div id="padding">
+        <div id="padding-m" class="left" title="Decrease Margins"><span class="material-symbols-outlined">arrows_output</span></div>
+        <div id="padding-p" class="right" title="Increase Margins"><span class="material-symbols-outlined">arrows_input</span></div>
+      </div>
+      <div id="spacing">
+        <div id="less-height" class="left" title="Decrease Line Spacing"><span class="material-symbols-outlined">unfold_less</span></div>
+        <div id="more-height" class="right" title="Increase Line Spacing"><span class="material-symbols-outlined">unfold_more</span></div>
+      </div>
+      <div id="extra">
+        <div id="qr" class="left" title="Generate QR"><span class="material-symbols-outlined">qr_code_2</span></div>
+        <div id="tts" class="right" title="Text to Speech"><span class="material-symbols-outlined">text_to_speech</span></div>
+      </div>
+    </div>
+
+    <div id="find-replace-overlay" class="alert-overlay" style="display: none;">
+      <div id="find-replace-box" class="alert-box fr-box">
+        <h3 class="fr-title">Find & Replace</h3>
+
+        <div class="fr-input-group">
+          <input type="text" id="find-input" class="fr-input" placeholder="Find" autocomplete="off">
+          <input type="text" id="replace-input" class="fr-input" placeholder="Replace" autocomplete="off">
+        </div>
+
+        <p id="fr-count" class="fr-count">0 Instances will be replaced<br>This operation cannot be undone</p>
+
+        <div class="fr-actions">
+          <button id="fr-cancel-btn" class="fr-btn fr-btn-secondary" type="button">Cancel</button>
+          <button id="fr-replace-btn" class="fr-btn fr-btn-primary" type="button">Replace All</button>
+        </div>
+     </div>
+    </div>
+
+    <p id="counter"><span id="char-count">0</span> characters  |  <span id="word-count">0</span> words  |  <span id="line-count">0</span> lines</p>
+
+    <div id="qrcode"></div>
+
+    <script src="qr.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
