@@ -941,5 +941,20 @@ if (textbox && counter) {
   }
 }
 
+function syncCounterToKeyboard() {
+  const vv = window.visualViewport;
+  if (!counter || !vv) return;
+
+  const bottomOffset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+  counter.style.transform = `translateY(${-bottomOffset}px)`;
+}
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncCounterToKeyboard, { passive: true });
+  window.visualViewport.addEventListener('scroll', syncCounterToKeyboard, { passive: true });
+}
+window.addEventListener('resize', syncCounterToKeyboard, { passive: true });
+syncCounterToKeyboard();
+
 // Initialize counters on page load
 updateCounters();
