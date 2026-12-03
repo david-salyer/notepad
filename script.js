@@ -947,6 +947,16 @@ function syncCounterToKeyboard() {
 
   const bottomOffset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
   counter.style.transform = `translateY(${-bottomOffset}px)`;
+
+  if (textbox) {
+    if (bottomOffset > 0) {
+      const counterHeight = counter.offsetHeight || 0;
+      const visibleHeight = Math.max(80, vv.height - counterHeight);
+      textbox.style.height = `${visibleHeight}px`;
+    } else {
+      syncTextareaBottomClearance();
+    }
+  }
 }
 
 if (window.visualViewport) {
